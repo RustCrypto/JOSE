@@ -339,7 +339,7 @@ checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
 
 [[package]]
 name = "jose-b64"
-version = "0.2.0-pre"
+version = "0.2.0-pre.2"
 dependencies = [
  "base64ct",
  "serde",
@@ -350,7 +350,7 @@ dependencies = [
 
 [[package]]
 name = "jose-jwa"
-version = "0.2.0-pre"
+version = "0.2.0-pre.2"
 dependencies = [
  "serde",
  "serde_json",
@@ -358,11 +358,11 @@ dependencies = [
 
 [[package]]
 name = "jose-jwe"
-version = "0.1.0-pre"
+version = "0.1.0-pre.2"
 
 [[package]]
 name = "jose-jwk"
-version = "0.2.0-pre"
+version = "0.2.0-pre.2"
 dependencies = [
  "base64ct",
  "elliptic-curve",
@@ -383,7 +383,7 @@ dependencies = [
 
 [[package]]
 name = "jose-jws"
-version = "0.2.0-pre"
+version = "0.2.0-pre.2"
 dependencies = [
  "jose-b64",
  "jose-jwa",
@@ -395,7 +395,7 @@ dependencies = [
 
 [[package]]
 name = "jose-jwt"
-version = "0.1.0-pre"
+version = "0.1.0-pre.2"
 
 [[package]]
 name = "k256"
