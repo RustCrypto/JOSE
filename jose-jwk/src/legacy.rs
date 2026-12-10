@@ -19,7 +19,7 @@ use elliptic_curve::{
     AffinePoint, Curve, CurveArithmetic, Error, FieldBytes, FieldBytesSize, PublicKey, Result,
     SecretKey,
     sec1::{Coordinates, EncodedPoint, ModulusSize, ValidatePublicKey},
-    sec1::{FromEncodedPoint, ToEncodedPoint},
+    sec1::{FromEncodedPoint, ToEncodedPoint, ToSec1Point},
 };
 use serdect::serde::{Deserialize, Serialize, de, ser};
 use zeroize::{Zeroize, ZeroizeOnDrop};
@@ -274,7 +274,7 @@ where
     FieldBytesSize<C>: ModulusSize,
 {
     fn from(pk: &PublicKey<C>) -> JwkEcKey {
-        Self::from_encoded_point::<C>(&pk.to_encoded_point(false)).expect("JWK encoding error")
+        Self::from_encoded_point::<C>(&pk.to_sec1_point(false)).expect("JWK encoding error")
     }
 }
 

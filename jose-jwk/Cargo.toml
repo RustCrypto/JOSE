@@ -29,22 +29,22 @@ serde = { version = "1", default-features = false, features = ["alloc", "derive"
 zeroize = { version = "1.8.1", default-features = false, features = ["alloc"] }
 
 # optional dependencies
-p256 = { version = "0.14.0-pre.9", default-features = false, optional = true, features = ["arithmetic"] }
-p384 = { version = "0.14.0-pre.9", default-features = false, optional = true, features = ["arithmetic"] }
-p521 = { version = "0.14.0-pre.9", default-features = false, optional = true, features = ["arithmetic"] }
-k256 = { version = "0.14.0-pre.9", default-features = false, optional = true, features = ["arithmetic"] }
-rsa = { version = "0.10.0-rc.6", default-features = false, optional = true }
+p256 = { version = "0.14", default-features = false, optional = true, features = ["arithmetic"] }
+p384 = { version = "0.14", default-features = false, optional = true, features = ["arithmetic"] }
+p521 = { version = "0.14", default-features = false, optional = true, features = ["arithmetic"] }
+k256 = { version = "0.14", default-features = false, optional = true, features = ["arithmetic"] }
+rsa = { version = "0.10", default-features = false, optional = true }
 url = { version = "2.4.1", default-features = false, optional = true, features = ["serde"] }
 
 # legacy dependencies
 base64ct = { version = "1", optional = true, default-features = false, features = ["alloc"] }
-elliptic-curve = { version = "0.14.0-rc.4", optional = true, default-features = false, features = ["arithmetic", "sec1"] }
+elliptic-curve = { version = "0.14", optional = true, default-features = false, features = ["arithmetic", "sec1"] }
 serdect = { version = "0.2", optional = true, default-features = false, features = ["alloc"] }
 serde_json = { version = "1.0.121", optional = true, default-features = false, features = ["alloc"] }
 subtle = { version = "2.6", optional = true, default-features = false }
 
 [dev-dependencies]
-elliptic-curve = { version = "0.14.0-rc.4", default-features = false, features = ["dev"] }
+elliptic-curve = { version = "0.14", default-features = false, features = ["dev"] }
 serde_json = "1.0.121"
 
 [package.metadata.docs.rs]
