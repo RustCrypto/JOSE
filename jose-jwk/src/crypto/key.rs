@@ -25,7 +25,7 @@ pub enum Key {
 
     /// An RSA key.
     #[cfg(feature = "rsa")]
-    Rsa(super::Kind<rsa::RsaPublicKey, rsa::RsaPrivateKey>),
+    Rsa(super::Kind<rsa::PublicKey, rsa::PrivateKey>),
 
     /// A P-256 key.
     #[cfg(feature = "p256")]
@@ -95,22 +95,22 @@ impl From<Zeroizing<Box<[u8]>>> for Key {
 }
 
 #[cfg(feature = "rsa")]
-impl From<super::Kind<rsa::RsaPublicKey, rsa::RsaPrivateKey>> for Key {
-    fn from(value: super::Kind<rsa::RsaPublicKey, rsa::RsaPrivateKey>) -> Self {
+impl From<super::Kind<rsa::PublicKey, rsa::PrivateKey>> for Key {
+    fn from(value: super::Kind<rsa::PublicKey, rsa::PrivateKey>) -> Self {
         Self::Rsa(value)
     }
 }
 
 #[cfg(feature = "rsa")]
-impl From<rsa::RsaPublicKey> for Key {
-    fn from(value: rsa::RsaPublicKey) -> Self {
+impl From<rsa::PublicKey> for Key {
+    fn from(value: rsa::PublicKey) -> Self {
         Self::Rsa(super::Kind::Public(value))
     }
 }
 
 #[cfg(feature = "rsa")]
-impl From<rsa::RsaPrivateKey> for Key {
-    fn from(value: rsa::RsaPrivateKey) -> Self {
+impl From<rsa::PrivateKey> for Key {
+    fn from(value: rsa::PrivateKey) -> Self {
         Self::Rsa(super::Kind::Secret(value))
     }
 }

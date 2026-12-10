@@ -100,7 +100,7 @@ mod rfc7517 {
 
         #[cfg(feature = "rsa")]
         if let Key::Rsa(key) = &jwk.keys[1].key {
-            let pk = ::rsa::RsaPublicKey::try_from(key).unwrap();
+            let pk = ::rsa::PublicKey::try_from(key).unwrap();
             assert_eq!(key, &pk.into());
         } else {
             unreachable!()
@@ -307,7 +307,7 @@ mod rfc7517 {
 
         #[cfg(feature = "rsa")]
         if let Key::Rsa(key) = &jwk.keys[1].key {
-            let pk = ::rsa::RsaPrivateKey::try_from(key).unwrap();
+            let pk = ::rsa::PrivateKey::try_from(key).unwrap();
             assert_eq!(key, &pk.into());
         } else {
             unreachable!()
@@ -412,7 +412,7 @@ mod rfc7517 {
 
         #[cfg(feature = "rsa")]
         if let Key::Rsa(key) = &jwk.key {
-            let pk = ::rsa::RsaPublicKey::try_from(key).unwrap();
+            let pk = ::rsa::PublicKey::try_from(key).unwrap();
             assert_eq!(key, &pk.into());
         } else {
             unreachable!()
