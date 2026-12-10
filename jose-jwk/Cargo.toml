@@ -1,6 +1,6 @@
 [package]
 name = "jose-jwk"
-version = "0.2.0-pre"
+version = "0.2.0-pre.2"
 authors = ["RustCrypto Developers"]
 license = "Apache-2.0 OR MIT"
 description = """
@@ -23,8 +23,8 @@ crypto = ["p256", "p384", "p521", "k256", "rsa"]
 legacy = ["dep:base64ct", "dep:elliptic-curve", "dep:serde_json", "dep:serdect", "dep:subtle"]
 
 [dependencies]
-jose-b64 = { version = "=0.2.0-pre", default-features = false, features = ["secret"] }
-jose-jwa = { version = "=0.2.0-pre" }
+jose-b64 = { version = "=0.2.0-pre.2", default-features = false, features = ["secret"] }
+jose-jwa = { version = "=0.2.0-pre.2" }
 serde = { version = "1", default-features = false, features = ["alloc", "derive"] }
 zeroize = { version = "1.8.1", default-features = false, features = ["alloc"] }
 
