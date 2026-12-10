@@ -4,7 +4,7 @@
 #![cfg(feature = "rsa")]
 
 use rsa::{
-    BoxedUint, RsaPrivateKey, RsaPublicKey,
+    BoxedUint, PrivateKey, PublicKey,
     traits::{PrivateKeyParts, PublicKeyParts},
 };
 
@@ -14,7 +14,7 @@ use super::Error;
 use super::KeyInfo;
 use crate::{Rsa, RsaOptional, RsaPrivate};
 
-impl KeyInfo for RsaPublicKey {
+impl KeyInfo for PublicKey {
     fn strength(&self) -> usize {
         self.size() / 16
     }
@@ -42,7 +42,7 @@ impl KeyInfo for RsaPublicKey {
     }
 }
 
-impl KeyInfo for RsaPrivateKey {
+impl KeyInfo for PrivateKey {
     fn strength(&self) -> usize {
         self.size() / 16
     }
@@ -61,8 +61,8 @@ impl KeyInfo for RsaPrivateKey {
     }
 }
 
-impl From<&RsaPublicKey> for Rsa {
-    fn from(pk: &RsaPublicKey) -> Self {
+impl From<&PublicKey> for Rsa {
+    fn from(pk: &PublicKey) -> Self {
         Self {
             n: pk.n().to_be_bytes_trimmed_vartime().into(),
             e: pk.e().to_be_bytes_trimmed_vartime().into(),
@@ -71,23 +71,23 @@ impl From<&RsaPublicKey> for Rsa {
     }
 }
 
-impl From<RsaPublicKey> for Rsa {
-    fn from(sk: RsaPublicKey) -> Self {
+impl From<PublicKey> for Rsa {
+    fn from(sk: PublicKey) -> Self {
         (&sk).into()
     }
 }
 
-impl TryFrom<&Rsa> for RsaPublicKey {
+impl TryFrom<&Rsa> for PublicKey {
     type Error = Error;
 
     fn try_from(value: &Rsa) -> Result<Self, Self::Error> {
         let n = BoxedUint::from_be_slice_vartime(&value.n);
         let e = BoxedUint::from_be_slice_vartime(&value.e);
-        RsaPublicKey::new(n, e).map_err(|_| Error::Invalid)
+        PublicKey::new(n, e).map_err(|_| Error::Invalid)
     }
 }
 
-impl TryFrom<Rsa> for RsaPublicKey {
+impl TryFrom<Rsa> for PublicKey {
     type Error = Error;
 
     fn try_from(value: Rsa) -> Result<Self, Self::Error> {
@@ -95,8 +95,8 @@ impl TryFrom<Rsa> for RsaPublicKey {
     }
 }
 
-impl From<&RsaPrivateKey> for Rsa {
-    fn from(pk: &RsaPrivateKey) -> Self {
+impl From<&PrivateKey> for Rsa {
+    fn from(pk: &PrivateKey) -> Self {
         let opt = Some(RsaOptional {
             p: pk.primes()[0].to_be_bytes().into(),
             q: pk.primes()[1].to_be_bytes().into(),
@@ -121,13 +121,13 @@ impl From<&RsaPrivateKey> for Rsa {
     }
 }
 
-impl From<RsaPrivateKey> for Rsa {
-    fn from(sk: RsaPrivateKey) -> Self {
+impl From<PrivateKey> for Rsa {
+    fn from(sk: PrivateKey) -> Self {
         (&sk).into()
     }
 }
 
-impl TryFrom<&Rsa> for RsaPrivateKey {
+impl TryFrom<&Rsa> for PrivateKey {
     type Error = Error;
 
     fn try_from(value: &Rsa) -> Result<Self, Self::Error> {
@@ -155,7 +155,7 @@ impl TryFrom<&Rsa> for RsaPrivateKey {
     }
 }
 
-impl TryFrom<Rsa> for RsaPrivateKey {
+impl TryFrom<Rsa> for PrivateKey {
     type Error = Error;
 
     fn try_from(value: Rsa) -> Result<Self, Self::Error> {
