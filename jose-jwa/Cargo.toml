@@ -15,7 +15,7 @@ categories = ["cryptography", "data-structures", "encoding", "parser-implementat
 keywords = ["json", "jose"]
 readme = "README.md"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.87"
 
 [dependencies]
 serde = { version = "1.0.185", default-features = false, features = ["alloc", "derive"] }
