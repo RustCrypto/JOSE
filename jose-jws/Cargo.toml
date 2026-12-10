@@ -23,7 +23,7 @@ jose-jwa = { version = "=0.2.0-pre" }
 jose-jwk = { version = "=0.2.0-pre", default-features = false }
 serde = { version = "1.0.185", default-features = false, features = ["alloc", "derive"] }
 serde_json = { version = "1.0.96", default-features = false }
-rand_core = { version = "0.9", default-features = false }
+rand_core = { version = "0.10", default-features = false }
 
 [package.metadata.docs.rs]
 all-features = true
