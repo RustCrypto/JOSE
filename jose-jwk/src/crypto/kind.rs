@@ -31,8 +31,8 @@ impl<P: KeyInfo, S: KeyInfo> KeyInfo for Kind<P, S> {
 }
 
 #[cfg(feature = "rsa")]
-impl From<&Kind<rsa::RsaPublicKey, rsa::RsaPrivateKey>> for crate::Rsa {
-    fn from(value: &Kind<rsa::RsaPublicKey, rsa::RsaPrivateKey>) -> Self {
+impl From<&Kind<rsa::PublicKey, rsa::PrivateKey>> for crate::Rsa {
+    fn from(value: &Kind<rsa::PublicKey, rsa::PrivateKey>) -> Self {
         match value {
             Kind::Public(key) => key.into(),
             Kind::Secret(key) => key.into(),
@@ -41,7 +41,7 @@ impl From<&Kind<rsa::RsaPublicKey, rsa::RsaPrivateKey>> for crate::Rsa {
 }
 
 #[cfg(feature = "rsa")]
-impl TryFrom<&crate::Rsa> for Kind<rsa::RsaPublicKey, rsa::RsaPrivateKey> {
+impl TryFrom<&crate::Rsa> for Kind<rsa::PublicKey, rsa::PrivateKey> {
     type Error = super::Error;
 
     fn try_from(value: &crate::Rsa) -> Result<Self, Self::Error> {
